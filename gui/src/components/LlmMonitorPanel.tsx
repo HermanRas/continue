@@ -86,20 +86,27 @@ export function LlmMonitorPanel() {
     const poll = async () => {
       let delay = POLL_MS.ok;
       if (!document.hidden) {
-        const result = await ideMessenger.request(
-          "llm/serverStatus",
-          undefined,
-        );
-        if (cancelled) return;
-        if (result.status === "success") {
-          const next = tracker.current.update(result.content, Date.now());
-          setView(next);
-          delay = POLL_MS[next.state];
-        } else {
+        try {
+          const result = await ideMessenger.request(
+            "llm/serverStatus",
+            undefined,
+          );
+          if (cancelled) return;
+          if (result.status === "success") {
+            const next = tracker.current.update(result.content, Date.now());
+            setView(next);
+            delay = POLL_MS[next.state];
+          } else {
+            delay = POLL_MS.unsupported;
+          }
+        } catch {
+          // Keep polling: a failed request must not stop the monitor
           delay = POLL_MS.unsupported;
         }
       }
-      timer = setTimeout(poll, delay);
+      if (!cancelled) {
+        timer = setTimeout(poll, delay);
+      }
     };
     void poll();
     return () => {
