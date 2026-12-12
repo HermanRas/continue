@@ -58,6 +58,7 @@ export const WEBVIEW_TO_CORE_PASS_THROUGH: (keyof ToCoreFromWebviewProtocol)[] =
     "llm/complete",
     "llm/streamChat",
     "llm/listModels",
+    "llm/serverStatus",
     "llm/compileChat",
     "streamDiffLines",
     "chatDescriber/describe",

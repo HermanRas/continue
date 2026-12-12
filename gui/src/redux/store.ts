@@ -58,6 +58,7 @@ const saveSubsetFilters = [
     "ruleSettings",
     "reasoningSettings",
     "historyScope",
+    "llmMonitorCollapsed",
   ]),
   createFilter("indexing", []),
   createFilter("tabs", ["tabs"]),

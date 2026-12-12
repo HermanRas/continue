@@ -31,6 +31,7 @@ type UIState = {
   reasoningSettings: ReasoningSettings;
   ttsActive: boolean;
   historyScope: HistoryScope;
+  llmMonitorCollapsed: boolean;
 };
 
 export const DEFAULT_TOOL_SETTING: ToolPolicy = "allowedWithPermission";
@@ -52,6 +53,7 @@ export const DEFAULT_UI_SLICE: UIState = {
   ruleSettings: {},
   reasoningSettings: {},
   historyScope: "workspace",
+  llmMonitorCollapsed: false,
 };
 
 export const uiSlice = createSlice({
@@ -75,6 +77,9 @@ export const uiSlice = createSlice({
     },
     setHistoryScope: (state, action: PayloadAction<HistoryScope>) => {
       state.historyScope = action.payload;
+    },
+    setLlmMonitorCollapsed: (state, action: PayloadAction<boolean>) => {
+      state.llmMonitorCollapsed = action.payload;
     },
     setIsExploreDialogOpen: (
       state,
@@ -173,6 +178,7 @@ export const {
   setTTSActive,
   setReasoningSetting,
   setHistoryScope,
+  setLlmMonitorCollapsed,
 } = uiSlice.actions;
 
 export default uiSlice.reducer;

@@ -48,6 +48,7 @@ import FeedbackDialog from "../../components/dialogs/FeedbackDialog";
 
 import { DeprecationBanner } from "../../components/DeprecationBanner";
 import { FatalErrorIndicator } from "../../components/config/FatalErrorNotice";
+import { LlmMonitorPanel } from "../../components/LlmMonitorPanel";
 import InlineErrorMessage from "../../components/mainInput/InlineErrorMessage";
 import { resolveEditorContent } from "../../components/mainInput/TipTapEditor/utils/resolveEditorContent";
 import { setDialogMessage, setShowDialog } from "../../redux/slices/uiSlice";
@@ -420,6 +421,7 @@ export function Chat() {
           }
           inputId={MAIN_EDITOR_INPUT_ID}
         />
+        {!isInEdit && <LlmMonitorPanel />}
 
         <div
           style={{

@@ -16,6 +16,7 @@ import DocsService from "./indexing/docs/DocsService";
 import { countTokens } from "./llm/countTokens";
 import Lemonade from "./llm/llms/Lemonade";
 import { fetchModels } from "./llm/fetchModels";
+import { getLlmServerStatus } from "./llm/llmServerStatus";
 import Ollama from "./llm/llms/Ollama";
 import { EditAggregator } from "./nextEdit/context/aggregateEdits";
 import { createNewPromptFileV2 } from "./promptFiles/createNewPromptFile";
@@ -587,6 +588,10 @@ export class Core {
       return completion;
     });
     on("llm/listModels", this.handleListModels.bind(this));
+    on("llm/serverStatus", async () => {
+      const { config } = await this.configHandler.loadConfig();
+      return getLlmServerStatus(config?.selectedModelByRole.chat ?? undefined);
+    });
 
     on("llm/compileChat", async (msg) => {
       const { messages, options } = msg.data;

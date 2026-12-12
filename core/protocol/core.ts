@@ -47,6 +47,7 @@ import { GetLspDefinitionsFunction } from "../autocomplete/types";
 import { ConfigHandler } from "../config/ConfigHandler";
 import { ProcessedItem } from "../nextEdit/NextEditPrefetchQueue";
 import { NextEditOutcome } from "../nextEdit/types";
+import { LlmServerStatus } from "../llm/llmServerStatus";
 import { ContinueErrorReason } from "../util/errors";
 
 export enum OnboardingModes {
@@ -226,6 +227,8 @@ export type ToCoreFromIdeOrWebviewProtocol = {
     string,
   ];
   "llm/listModels": [{ title: string }, string[] | undefined];
+  /** Slot/context state of the llama.cpp server behind the selected chat model */
+  "llm/serverStatus": [undefined, LlmServerStatus];
   "llm/streamChat": [
     {
       messages: ChatMessage[];
